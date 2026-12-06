@@ -37,6 +37,8 @@ StyledRect {
     function collapsed(entry: var): bool {
         if (entry.id === "lockStatus")
             return !Hypr.capsLock && !Hypr.numLock;
+        if (entry.id === "display")
+            return !Displays.hasMultiple;
         return false;
     }
 
@@ -142,6 +144,19 @@ StyledRect {
                         }
                     }
                 }
+                DelegateChoice {
+                    roleValue: "display"
+                    delegate: EntryWrapper {
+                        MaterialIcon {
+                            animate: false
+                            visible: Displays.hasMultiple
+                            text: Displays.modeIcon
+                            color: root.colour
+                            fontStyle: Tokens.font.icon.medium
+                            fill: 1
+                        }
+                    }
+                }
             }
         }
     }
@@ -160,8 +175,8 @@ StyledRect {
         Layout.bottomMargin: Math.round(bottomGap)
         Layout.alignment: Qt.AlignHCenter
 
-        implicitWidth: item?.implicitWidth ?? 0
-        implicitHeight: item?.implicitHeight ?? 0
+        implicitWidth: present ? (item?.implicitWidth ?? 0) : 0
+        implicitHeight: present ? (item?.implicitHeight ?? 0) : 0
 
         children: item
 

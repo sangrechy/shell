@@ -15,6 +15,7 @@ PageBase {
             microphone: Tr.tr("Microphone"),
             network: Tr.tr("Network"),
             bluetooth: Tr.tr("Bluetooth"),
+            display: Tr.tr("Display mode"),
             battery: Tr.tr("Battery")
         })
 
